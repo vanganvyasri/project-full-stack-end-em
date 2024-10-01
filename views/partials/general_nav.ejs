@@ -1,0 +1,16 @@
+<div class="top-nav">
+    <div class="nav-left">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/shop">Shop Now</a>
+    </div>
+    <div class="nav-right">
+      <% if (session && session.userId) { %>
+        <a href="/<%= session.role %>_dashboard" class="dashboard-btn">Dashboard</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+      <% } else { %>
+        <a href="/login" class="login-btn">Login / Sign up</a>
+      <% } %>
+    </div>
+</div>

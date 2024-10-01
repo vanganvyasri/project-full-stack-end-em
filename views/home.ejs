@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer to Consumer</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-nav">
+    <div class="nav-left">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/shop">Shop Now</a>
+    </div>
+    <div class="nav-right">
+      <a href="/login" class="login-btn" id="openModal">Login / Sign up</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Connecting Farmers Directly with Consumers</h1>
+    <p>Fresh produce from local farms — directly to your doorstep.</p>
+    <button>Shop Now</button>
+  </div>
+</section>
+
+<footer>
+    &copy; 2025 Farmer to Consumer. All rights reserved.
+</footer>
+
+
+  <!-- Modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+
+      <!-- Step 1 -->
+      <div id="step1">
+        <h2>Welcome!</h2>
+        <p>Select an option:</p>
+        <button class="option-btn" id="loginOption">Login</button>
+        <button class="option-btn" id="registerOption">Register (New User)</button>
+      </div>
+
+      <!-- Step 2: Login Options -->
+      <div id="loginOptions" class="hidden">
+        <h2>Login As:</h2>
+        <button class="option-btn">Farmer</button>
+        <button class="option-btn">Customer</button>
+        <button class="back-btn" id="backToMain1">← Back</button>
+      </div>
+
+      <!-- Step 3: Register Options -->
+      <div id="registerOptions" class="hidden">
+        <h2>Register As:</h2>
+        <button class="option-btn">Farmer</button>
+        <button class="option-btn">Customer</button>
+        <button class="back-btn" id="backToMain2">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script should be at the end of body -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const modal = document.getElementById('authModal');
+      const openModal = document.getElementById('openModal');
+      const closeModal = document.getElementById('closeModal');
+      const loginOption = document.getElementById('loginOption');
+      const registerOption = document.getElementById('registerOption');
+      const step1 = document.getElementById('step1');
+      const loginOptions = document.getElementById('loginOptions');
+      const registerOptions = document.getElementById('registerOptions');
+      const backToMain1 = document.getElementById('backToMain1');
+      const backToMain2 = document.getElementById('backToMain2');
+
+      // Open modal
+      openModal.onclick = () => modal.style.display = 'flex';
+
+      // Close modal
+      closeModal.onclick = () => modal.style.display = 'none';
+      window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+      // Show Login options
+      loginOption.onclick = () => {
+        step1.classList.add('hidden');
+        loginOptions.classList.remove('hidden');
+      };
+
+      // Show Register options
+      registerOption.onclick = () => {
+        step1.classList.add('hidden');
+        registerOptions.classList.remove('hidden');
+      };
+
+      // Back to main menu (from login)
+      backToMain1.onclick = () => {
+        loginOptions.classList.add('hidden');
+        step1.classList.remove('hidden');
+      };
+
+      // Back to main menu (from register)
+      backToMain2.onclick = () => {
+        registerOptions.classList.add('hidden');
+        step1.classList.remove('hidden');
+      };
+    });
+  </script>
+</body>
+</html>
