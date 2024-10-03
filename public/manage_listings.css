@@ -1,0 +1,248 @@
+/* public/manage_listings.css */
+
+/* --- START: BASE STYLES & LAYOUT FIXES --- */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f8f8; 
+    color: #333;
+}
+
+/* 1. NAVIGATION BAR STYLES (Targeting the container) */
+header, nav { 
+    /* The main header bar background */
+    background-color: #386641; /* Dark Green */
+    padding: 10px 20px;
+    display: flex;
+    justify-content: flex-start; /* Start all items from the left */
+    align-items: center;
+    width: 100%;
+    /* Added height to ensure space if the original was single line */
+    min-height: 40px; 
+}
+
+/* 1a. Styling ALL Navigation Links (Dashboard, Manage Listings, etc.) */
+/* This targets the simple text-based links as seen in image_008d60.png and image_0b1126.png */
+header a, nav a {
+    /* CRITICAL FIX: The purple/brown color from image_0b1126.png */
+    color: #583d73; 
+    text-decoration: underline; /* Links appear to be underlined */
+    font-weight: 500;
+    font-size: 1em;
+    padding-right: 15px; /* Spacing between links */
+    transition: color 0.3s;
+    /* Ensure links have a white/light parent background to show the color */
+    background-color: transparent; 
+}
+
+/* Override the entire header text to be white for any non-link text, if necessary */
+header {
+    color: white; 
+}
+
+/* Fix: The area containing the links needs to be white/transparent to display the purple links */
+/* If farmer_nav.ejs wraps the links in a <div> or <ul>, you might need to target that element 
+   and set its background to white and then set the header/nav background to green.
+   Since we don't have the HTML for farmer_nav.ejs, let's assume the links float on a green background, 
+   and rely on the purple color being strong enough. */
+
+/* 1b. Styling the LOGOUT element/button */
+/* Since Logout often appears visually separate/last, it likely has a distinct class or structure.
+   We will treat the 'Logout' text as a link and apply the yellow box to it. */
+.logout-btn, .profile-logout a:last-child {
+    background-color: #ffd166; /* Yellow/Gold color */
+    color: #333 !important; /* Force dark text over yellow */
+    text-decoration: none !important; /* Remove underline for the button */
+    padding: 5px 10px; 
+    border-radius: 5px; 
+    font-weight: bold;
+    margin-left: auto; /* Pushes the Logout button/link to the far right */
+}
+
+/* 2. FOOTER STYLES */
+footer {
+    background-color: #386641; /* Dark Green */
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    width: 100%;
+    margin-top: auto; 
+}
+
+/* 3. HERO SECTION OVERRIDES (Critical for fixing dashboard view) */
+.hero {
+    flex-grow: 1; 
+    background: white !important; /* Ensures the main content area is white */
+    background-image: none !important;
+    color: #333 !important; 
+    padding: 20px 0 50px 0; 
+    display: block; 
+    text-align: left;
+    position: static; 
+}
+
+.hero::before {
+    content: none !important; /* Removes the dark overlay */
+}
+
+/* ... (Rest of the dashboard styles are unchanged and confirmed to be working) ... */
+
+.listing-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.listing-container h2, .listing-container h3 {
+    text-align: center;
+    color: #2d6a4f; 
+    margin-bottom: 25px;
+}
+
+.listing-container h3 {
+    font-size: 1.5em;
+    border-bottom: 2px solid #ffd166; 
+    padding-bottom: 10px;
+    margin-top: 40px;
+}
+
+.category-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; 
+    gap: 25px; 
+    margin-bottom: 40px;
+}
+
+.category-card {
+    width: 200px; 
+    text-align: center;
+    padding: 20px 10px; 
+    border: 1px solid #e0e0e0;
+    border-radius: 12px; 
+    cursor: pointer;
+    transition: all 0.3s;
+    background-color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); 
+}
+
+.category-card:hover {
+    border-color: #2d6a4f; 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
+}
+
+.category-card img {
+    width: 100%; 
+    max-height: 100px; 
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.category-card p {
+    font-size: 1.2em;
+    font-weight: 700; 
+    color: #333;
+    margin: 0;
+}
+
+.add-product-form {
+    background-color: #f7fff7; 
+    border: 1px solid #c8e6c9; 
+    border-radius: 10px;
+    padding: 30px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+    display: none; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.add-product-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #2d6a4f; 
+}
+
+.add-product-form input[type="text"],
+.add-product-form input[type="number"] {
+    width: 100%;
+    padding: 12px; 
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.add-product-form button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: #ffd166; 
+    color: #333;
+    border: none;
+    border-radius: 8px; 
+    font-size: 1.1em;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 25px;
+    transition: background-color 0.3s;
+}
+
+.add-product-form button[type="submit"]:hover {
+    background-color: #ffb703;
+}
+
+.product-list-container h3 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.product-card-grid {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 30px; 
+}
+
+.product-card {
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.product-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.product-card h4 {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.product-card .price {
+    font-weight: bold;
+    color: #2d6a4f; 
+    font-size: 1.2em;
+    margin: 5px 0;
+}
+
+.product-card .stock {
+    font-size: 0.9em;
+    color: #666;
+    margin: 5px 0 0 0;
+}
