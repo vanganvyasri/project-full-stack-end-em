@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer to Consumer - Shop Now</title>
+    
+    <link rel="stylesheet" href="/home.css"> 
+    
+    <link rel="stylesheet" href="/shop.css">  
+</head>
+<body>
+    <%- include('partials/general_nav.ejs', { session: session }) %>
+
+    <section class="hero">
+        <div class="shop-container">
+            <h1>Fresh Farm Produce</h1>
+
+            <% categories.forEach(category => { %>
+                <% const products = productsByCategory[category.name] || []; %>
+                <% if (products.length > 0) { %>
+                    <div class="category-section">
+                        <h2><%= category.name %></h2>
+                        <div class="product-grid">
+                            <% products.forEach(product => { %>
+                                <div class="product-card">
+                                    <% if (product.discount > 0) { %>
+                                        <div class="discount"><%= product.discount %>% OFF</div>
+                                    <% } %>
+
+                                    <img src="<%= product.imageUrl %>" alt="<%= product.name %>">
+                                    <h4><%= product.name %></h4>
+                                    
+                                    <form method="POST" action="/add_to_cart">
+                                        <input type="hidden" name="productId" value="<%= product.id %>">
+                                        <input type="hidden" name="quantity" value="1">
+                                        
+                                        <div class="price-section">
+                                            <span class="current-price">₹<%= product.price.toFixed(2) %></span>
+                                            <% if (product.discount > 0) { %>
+                                                <span class="old-price">₹<%= (product.price / (1 - product.discount/100)).toFixed(2) %></span>
+                                            <% } %>
+                                            
+                                            <% if (isLoggedIn) { %>
+                                                <button type="submit" class="add-btn">ADD</button>
+                                            <% } else { %>
+                                                <a href="/login" class="add-btn" style="text-decoration: none;">Login to ADD</a>
+                                            <% } %>
+                                        </div>
+                                    </form>
+                                    <p style="font-size: 0.8em; color: gray;">(<%= product.stock %> in stock)</p>
+                                </div>
+                            <% }); %>
+                        </div>
+                    </div>
+                <% } %>
+            <% }); %>
+
+        </div>
+    </section>
+    
+    <footer>
+        &copy; 2025 Farmer to Consumer. All rights reserved.
+    </footer> 
+</body>
+</html>

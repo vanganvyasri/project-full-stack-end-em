@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Marketplace</title>
+  <link rel="stylesheet" href="Login.css">
+  <style>
+    /* Unique style for the dashboard content */
+    .dashboard-content {
+        position: relative;
+        z-index: 3;
+        color: white;
+        text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav">
+    <div class="nav-left">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/shop">Shop Now</a>
+    </div>
+    <div class="nav-right">
+      <% if (session && session.userId) { %>
+        <a href="/<%= session.role %>_dashboard" class="dashboard-btn">Dashboard</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+      <% } else { %>
+        <a href="/login" class="login-btn">Login / Sign up</a>
+      <% } %>
+    </div>
+</div>
+
+  <section class="hero">
+    <div class="dashboard-content">
+        <h1>Hello, Customer!</h1>
+        <p>Browse the freshest produce from your local farmers.</p>
+        </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Farmer to Consumer. All rights reserved.
+  </footer>
+</body>
+</html>
