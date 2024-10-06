@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Order History</title>
+    <link rel="stylesheet" href="/customer_dashboard.css"> 
+    <link rel="stylesheet" href="/home.css"> 
+</head>
+<body>
+    <%- include('partials/customer_nav.ejs', { session: session }) %> 
+
+    <section class="dashboard-content">
+        <div class="orders-container">
+            <h2>Your Order History</h2>
+
+            <% if (message) { %>
+                <p style="color: green; text-align: center; margin-bottom: 20px;">Success: <%= message %></p>
+            <% } %>
+
+            <% if (orders && orders.length > 0) { %>
+                <% orders.forEach(order => { %>
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">Order ID: **<%= order.orderId %>**</span>
+                            <span class="order-date"><%= new Date(order.date).toLocaleDateString() %></span>
+                        </div>
+                        <ul class="order-items-list">
+                            <% order.items.forEach(item => { %>
+                                <li>
+                                    <%= item.name %> x <%= item.quantity %> 
+                                    <span class="item-price">₹<%= item.lineTotal.toFixed(2) %></span>
+                                </li>
+                            <% }); %>
+                        </ul>
+                        <div class="order-footer">
+                            <div class="total-info">
+                                <p>Total Amount: <span class="total-price">₹<%= order.total.toFixed(2) %></span></p>
+                                <p>Payment: <%= order.paymentMethod %> | Status: **<%= order.status %>**</p>
+                            </div>
+                            <button class="details-btn">View Details</button>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <p style="text-align: center; color: #666;">You have not placed any orders yet.</p>
+            <% } %>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Farmer to Consumer. All rights reserved.
+    </footer>
+</body>
+</html>

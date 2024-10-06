@@ -1,0 +1,124 @@
+/* public/farmer_orders.css */
+
+/* Ensures main content starts below the fixed navigation bar */
+.main-content {
+    min-height: 100vh;
+    padding-top: 80px; /* Adjust this to clear your fixed navbar height */
+    padding-bottom: 50px;
+    background-color: #f8f8f8; /* Light background for the page */
+}
+
+.orders-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.orders-container h1 {
+    text-align: center;
+    color: #2d6a4f;
+    margin-bottom: 10px;
+}
+
+.orders-container > p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+/* --- Order Card Styles --- */
+
+.order-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ffd166;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.order-header h3 {
+    color: #333;
+    font-size: 1.3em;
+}
+
+.order-date {
+    font-size: 0.9em;
+    color: #999;
+}
+
+.order-details-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 5px 0;
+}
+
+.order-status strong {
+    font-weight: 700;
+    color: #2d6a4f; /* Default status color (Placed/Processing) */
+}
+
+/* Table Styles */
+.order-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.95em;
+}
+
+.order-items-table th, 
+.order-items-table td {
+    border: 1px solid #eee;
+    padding: 10px 15px;
+    text-align: left;
+}
+
+.order-items-table th {
+    background-color: #f4f4f4;
+    color: #333;
+    font-weight: 600;
+}
+
+.delivery-address {
+    background-color: #f9f9f9;
+    padding: 10px;
+    border: 1px dashed #ccc;
+    white-space: pre-wrap;
+    margin-bottom: 15px;
+}
+
+/* No Orders Message */
+.no-orders {
+    text-align: center;
+    padding: 50px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    margin-top: 50px;
+}
+
+.button-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #ffd166;
+    color: #333;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.button-link:hover {
+    background-color: #ffb703;
+}

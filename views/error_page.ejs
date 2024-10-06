@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - <%= error %></title>
+    <link rel="stylesheet" href="/home.css"> 
+    <style>
+        .error-container {
+            max-width: 800px;
+            margin: 100px auto;
+            padding: 30px;
+            border: 1px solid #ff4d4f;
+            border-radius: 8px;
+            background-color: #fff0f0;
+            text-align: center;
+        }
+        .error-container h1 {
+            color: #ff4d4f;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .error-container p {
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        .detail-box {
+            background-color: #f7e0e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            text-align: left;
+            border-left: 5px solid #ff4d4f;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #1890ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <%- include('partials/general_nav.ejs', { session: session }) %>
+
+    <section class="main-content">
+        <div class="error-container">
+            <h1>Oops! Something Went Wrong.</h1>
+            <h2><%= error %></h2>
+
+            <p>The server encountered an issue while trying to fulfill your request. This is usually a temporary problem.</p>
+
+            <% if (detail) { %>
+                <p>Technical Details:</p>
+                <div class="detail-box">
+                    <%= detail %>
+                </div>
+            <% } %>
+
+            <a href="/" class="back-link">Go to Home Page</a>
+        </div>
+    </section>
+
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

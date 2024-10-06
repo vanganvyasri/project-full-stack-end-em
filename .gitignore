@@ -1,0 +1,10 @@
+# Dependency directories
+node_modules/
+f2c-flask-api/venv/
+
+# Database file (prevents constantly changing large files)
+database.json
+
+# Logs and temp files
+*.log
+.DS_Store
