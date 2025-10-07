@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer to Consumer</title>
+  <link rel="stylesheet" href="About.css">
+</head>
+<body>
+  <div class="top-nav">
+    <div class="nav-left">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/shop">Shop Now</a>
+    </div>
+    <div class="nav-right">
+      <a href="/login" class="login-btn" id="openModal">Login / Sign up</a>
+    </div>
+  </div>
+
+  <section class="main">
+    <img src="image1.jpg" alt="farmers image" >
+    <div class="text-content">
+        <h1>Empowering Farmers. Nourishing Families.</h1>
+        <h3>We connect local farmers directly to your home — ensuring fair prices, fresh produce, and a sustainable future for all.</h3>
+    </div>
+</section>
+
+<section class="main reverse">
+    <img src="image2.png" alt="Farmers working in a field or handshake">
+    <div class="text-content">
+        <h1>Our Story</h1>
+        <h3>Our journey began with a simple observation — while farmers work tirelessly to grow the food that sustains us, they often earn the least from it. Middlemen, market fluctuations, and lack of direct access to consumers reduce their profits. We wanted to change that. Our platform bridges this gap — bringing farmers and customers together on one transparent, digital platform where both benefit.</h3>
+    </div>
+</section>
+
+<section class="main">
+    <img src="image3.png" alt="A target or a healthy plate of food">
+    <div class="text-content">
+        <h1>Our Mission</h1>
+        <h3>Our mission is to empower every farmer with direct access to customers, fair pricing, and technology-driven transparency — while providing customers with the freshest, chemical-free, locally sourced produce at honest prices.</h3>
+    </div>
+</section>
+
+<section class="main reverse">
+    <img src="image5.png" alt="A thriving farm or a circular economy graphic">
+    <div class="text-content">
+        <h1>Our Vision</h1>
+        <h3>To build a sustainable and self-reliant farming ecosystem — where every farmer thrives, every consumer eats healthy, and every transaction supports India’s agricultural roots.</h3>
+    </div>
+</section>
+
+<section class="main">
+    <img src="image6.jpg" alt="Happy customer with produce">
+    <div class="text-content">
+        <h1>Farm-to-Table, Redefined.</h1>
+        <h3>Skip the middlemen and the long supply chain. Our platform ensures that every dollar you spend goes directly to the local farmers who grew your food, guaranteeing unmatched freshness and quality.</h3>
+    </div>
+</section>
+
+<section class="main reverse">
+    <img src="image7.jpg" alt="A sustainable farm">
+    <div class="text-content">
+        <h1>Investing in Sustainability.</h1>
+        <h3>We partner exclusively with farms committed to sustainable and ethical practices. By choosing us, you are actively supporting environmental stewardship, reduced carbon footprints, and resilient local food systems for the future.</h3>
+    </div>
+</section>
+
+<section class="main">
+    <img src="image8.jpg" alt="Mobile shopping cart">
+    <div class="text-content">
+        <h1>Simple, Seamless Ordering.</h1>
+        <h3>Your fresh produce is just a few clicks away. Our user-friendly experience makes it easy to browse seasonal offerings, customize your box, and schedule home delivery—all while discovering the stories behind your food.</h3>
+    </div>
+</section>
+
+<footer>
+    &copy; 2025 Farmer to Consumer. All rights reserved.
+</footer>
+
+
+  <!-- Modal Box -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+
+      <!-- Step 1 -->
+      <div id="step1">
+        <h2>Welcome!</h2>
+        <p>Select an option:</p>
+        <button class="option-btn" id="loginOption">Login</button>
+        <button class="option-btn" id="registerOption">Register (New User)</button>
+      </div>
+
+      <!-- Step 2 (Login options) -->
+      <div id="loginOptions" class="hidden">
+        <h2>Login As:</h2>
+        <button class="option-btn">Farmer</button>
+        <button class="option-btn">Customer</button>
+        <button class="back-btn" id="backToMain1">← Back</button>
+      </div>
+
+      <!-- Step 3 (Register options) -->
+      <div id="registerOptions" class="hidden">
+        <h2>Register As:</h2>
+        <button class="option-btn">Farmer</button>
+        <button class="option-btn">Customer</button>
+        <button class="back-btn" id="backToMain2">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('authModal');
+    const openModal = document.getElementById('openModal');
+    const closeModal = document.getElementById('closeModal');
+    const loginOption = document.getElementById('loginOption');
+    const registerOption = document.getElementById('registerOption');
+    const step1 = document.getElementById('step1');
+    const loginOptions = document.getElementById('loginOptions');
+    const registerOptions = document.getElementById('registerOptions');
+    const backToMain1 = document.getElementById('backToMain1');
+    const backToMain2 = document.getElementById('backToMain2');
+
+    openModal.onclick = () => modal.style.display = 'flex';
+    closeModal.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+    loginOption.onclick = () => {
+      step1.classList.add('hidden');
+      loginOptions.classList.remove('hidden');
+    };
+
+    registerOption.onclick = () => {
+      step1.classList.add('hidden');
+      registerOptions.classList.remove('hidden');
+    };
+
+    backToMain1.onclick = () => {
+      loginOptions.classList.add('hidden');
+      step1.classList.remove('hidden');
+    };
+
+    backToMain2.onclick = () => {
+      registerOptions.classList.add('hidden');
+      step1.classList.remove('hidden');
+    };
+  </script>
+</body>
+</html>

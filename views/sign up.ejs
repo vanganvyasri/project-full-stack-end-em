@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer to Consumer - Sign Up</title>
+  <link rel="stylesheet" href="/sign up.css">
+</head>
+<body>
+  <div class="top-nav">
+    <div class="nav-left">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/shop">Shop Now</a>
+    </div>
+    <div class="nav-right">
+      <a href="/login" class="login-btn" id="openModal">Login / Sign up</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="signup-container">
+        <div class="signup-header">
+            <h2>Sign up</h2>
+            <a href="/" class="close-btn">&times;</a> 
+        </div>
+
+        <% if (error) { %>
+            <p style="color: red; text-align: center; margin-bottom: 15px;"><%= error %></p>
+        <% } %>
+
+        <form method="POST" action="/signup" id="signupForm">
+            <input type="text" name="fullName" id="fullName" class="input-field" placeholder="Full Name" required>
+            <input type="email" name="email" id="email" class="input-field" placeholder="Email" required>
+            
+            <input type="password" name="password" id="password" class="input-field" placeholder="Create Password" required>
+
+            <select name="role" id="role" class="input-field" required>
+                <option value="" disabled selected>Select Account Type</option>
+                <option value="farmer">Farmer</option>
+                <option value="customer">Customer</option>
+            </select>
+
+
+            <div class="terms-checkbox">
+                <input type="checkbox" name="agreeTerms" id="agreeTerms">
+                <label for="agreeTerms">
+                    I agree to Farmer to Consumer's <a href="#">Terms of Service</a>, 
+                    <a href="#">Privacy Policy</a> and <a href="#">Content Policies</a>
+                </label>
+            </div>
+            
+            <button type="submit" id="createAccountBtn" class="create-account-btn">Create account</button>
+        </form>
+
+        <div class="divider">or</div>
+
+        <button class="google-signup-btn">
+            <img src="https://www.google.com/favicon.ico" alt="Google icon">
+            Sign in with Google
+        </button>
+
+        <p class="login-redirect">
+            Already have an account? <a href="/login">Log in</a>
+        </p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Farmer to Consumer. All rights reserved.
+  </footer>
+
+  <script>
+    // Keep ONLY the client-side JavaScript for button styling/disabling based on the checkbox.
+    const agreeTermsCheckbox = document.getElementById('agreeTerms');
+    const createAccountBtn = document.getElementById('createAccountBtn');
+
+    // Set initial state to disabled
+    createAccountBtn.setAttribute('disabled', 'disabled');
+
+    // Enable/disable "Create account" button based on checkbox
+    agreeTermsCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+            createAccountBtn.classList.add('active');
+            createAccountBtn.removeAttribute('disabled');
+        } else {
+            createAccountBtn.classList.remove('active');
+            createAccountBtn.setAttribute('disabled', 'disabled');
+        }
+    });
+    // Remove all old local storage and redirection logic!
+  </script>
+</body>
+</html>

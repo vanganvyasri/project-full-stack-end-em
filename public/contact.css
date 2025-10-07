@@ -1,0 +1,268 @@
+/* 🌱 Reset and Base Styles (Unchanged) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #f9fafb;
+  color: #333;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* 🌿 Navbar (Unchanged) */
+.top-nav {
+  background-color: #2d6a4f;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.nav-left a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-right: 25px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-left a:hover {
+  color: #ffd166;
+}
+
+/* 🌻 Login/Register Button (Unchanged) */
+.login-btn {
+  background-color: #ffd166;
+  color: #333;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.login-btn:hover {
+  background-color: #ffb703;
+  transform: scale(1.05);
+}
+
+/* 🌾 Hero Section (Re-introducing background image style) */
+.hero {
+  position: relative;
+  /* Ensure you update 'image4.jpg' if your home page uses a different image! */
+  background: url('image4.jpg') no-repeat center center; 
+  background-size: cover; /* Use cover for background image for a full-screen look */
+  height: 90vh; /* Consistent height with home page */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  z-index: 1; /* For stacking context */
+}
+
+/* Dark overlay (Crucial for text/card readability) */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.55);
+  z-index: 2; /* Sits below the contact card */
+}
+
+/* 📞 Contact Card Styling (Placed on top of the background) */
+.contact-card {
+    background-color: rgba(255, 255, 255, 0.95); /* Semi-transparent white card */
+    padding: 50px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 550px;
+    width: 90%;
+    text-align: center;
+    position: relative; /* Essential to lift it above the overlay */
+    z-index: 3; 
+    animation: scaleIn 0.5s ease-out;
+}
+
+.contact-card h1 {
+    color: #2d6a4f;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.contact-card p {
+    color: #555;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.contact-info {
+    text-align: left;
+    margin-top: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 1.2rem;
+}
+
+.contact-item i {
+    color: #ffd166; 
+    font-size: 1.8rem;
+    margin-right: 15px;
+    width: 30px; 
+    text-align: center;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #333;
+    margin-right: 10px;
+}
+
+.detail-value {
+    color: #2d6a4f;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.detail-value:hover {
+    color: #40916c;
+    text-decoration: underline;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 🌻 Footer */
+footer {
+  background-color: #2d6a4f;
+  color: #fff;
+  text-align: center;
+  padding: 15px 0;
+  /* Margin-top removed to attach it seamlessly */
+  margin-top: 0; 
+  font-size: 14px;
+}
+
+/* 🧑‍🌾 Modal Styling (Unchanged) */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+/* ... (rest of modal styles remain unchanged) ... */
+.modal-content {
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  width: 340px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #555;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #000;
+}
+
+.option-btn {
+  display: block;
+  width: 100%;
+  background-color: #2d6a4f;
+  color: white;
+  padding: 12px 0;
+  margin: 10px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.option-btn:hover {
+  background-color: #40916c;
+  transform: scale(1.03);
+}
+
+.back-btn {
+  background-color: #ccc;
+  color: #333;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-radius: 6px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.back-btn:hover {
+  background-color: #eae7e7;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 25px;
+  }
+
+  .nav-left, .nav-right {
+    margin: 10px 0;
+  }
+}

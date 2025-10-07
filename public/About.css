@@ -1,0 +1,299 @@
+/* 🌱 Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🌾 Body */
+body {
+  background-color: #f9fafb;
+  color: #333;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* 🌿 Navbar (Unchanged) */
+.top-nav {
+  background-color: #2d6a4f;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.nav-left a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-right: 25px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-left a:hover {
+  color: #ffd166;
+}
+
+/* 🌻 Login/Register Button (Unchanged) */
+.login-btn {
+  background-color: #ffd166;
+  color: #333;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.login-btn:hover {
+  background-color: #ffb703;
+  transform: scale(1.05);
+}
+
+/* ---------------------------------------------------- */
+/* --- REVISED MAIN SECTION STYLES WITH ALTERNATION --- */
+/* ---------------------------------------------------- */
+
+/* 🧑‍🌾 Main Content Container - Using Flexbox for side-by-side layout */
+.main {
+    display: flex; /* Enable flex container */
+    align-items: center; /* Vertically center content */
+    justify-content: center; /* Horizontally center content */
+    padding: 80px 5%; /* Increased vertical padding for separation */
+    min-height: 70vh; /* Ensures sections take up decent space */
+    gap: 60px; /* Increased space between image and text */
+}
+
+/* 🔄 Reverses the order for the alternating sections (Image Right, Text Left) */
+.main.reverse {
+    flex-direction: row-reverse; 
+}
+
+/* 🖼️ Image Styling - Ensures all images are the same size */
+.main img {
+    width: 450px; 
+    height: 450px; /* Enforce fixed height for consistency */
+    object-fit: cover; /* Ensures image fills container without distortion */
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
+    transition: transform 0.4s ease-in-out; 
+}
+
+/* Image Hover Effect */
+.main img:hover {
+    transform: scale(1.02); 
+}
+
+/* 📝 Text Container for Alignment and Animation */
+.text-content {
+    max-width: 45%; /* Slightly reduced for better alignment */
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.5s ease; /* Fallback transition */
+}
+
+/* ✍️ Fancy Text Styling */
+.text-content h1 {
+    font-family: 'Georgia', serif; 
+    font-size: 3rem; 
+    color: #2d6a4f; 
+    margin-bottom: 20px;
+    line-height: 1.1;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1); 
+}
+
+.text-content h3 {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 1.3rem; 
+    color: #555;
+    font-weight: 400; 
+}
+
+/* ---------------------------------------------------- */
+/* --- DIRECTIONAL ANIMATIONS --- */
+/* ---------------------------------------------------- */
+
+/* 1. Animation for Standard Sections (Text on Right) - Slides LEFT to RIGHT */
+.main .text-content {
+    /* Initial state: Hidden off to the left */
+    transform: translateX(-100px); 
+    /* Delay the start of the animation for a staggered look */
+    animation: slideInFromLeft 1.2s forwards 0.5s; 
+}
+
+/* Keyframe for standard animation */
+@keyframes slideInFromLeft {
+    to {
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+/* 2. Animation for Reversed Sections (Text on Left) - Slides RIGHT to LEFT */
+.main.reverse .text-content {
+    /* Override initial transform */
+    transform: translateX(100px); 
+    /* Apply the new right-to-left animation */
+    animation: slideInFromRight 1.2s forwards 0.5s; 
+    text-align: right; /* Align text to the right for a clean look next to the image */
+}
+
+/* Keyframe for reverse animation */
+@keyframes slideInFromRight {
+    to {
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+
+/* ---------------------------------------------------- */
+/* 🌻 Footer and Modal Styles (Kept for completeness) */
+/* ---------------------------------------------------- */
+
+footer {
+  background-color: #2d6a4f;
+  color: #fff;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 50px;
+  font-size: 14px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  width: 340px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #555;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #000;
+}
+
+.option-btn {
+  display: block;
+  width: 100%;
+  background-color: #2d6a4f;
+  color: white;
+  padding: 12px 0;
+  margin: 10px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.option-btn:hover {
+  background-color: #40916c;
+  transform: scale(1.03);
+}
+
+.back-btn {
+  background-color: #ccc;
+  color: #333;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-radius: 6px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.back-btn:hover {
+  background-color: #eae7e7;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📱 Responsive */
+@media (max-width: 992px) {
+  /* Stack the image and text vertically on smaller screens */
+  .main, .main.reverse {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 5%;
+    gap: 20px;
+    min-height: auto;
+  }
+
+  .main img {
+    width: 90%;
+    max-width: 400px; /* Adjusted max width */
+    height: auto; /* Allow height to adjust naturally */
+  }
+
+  .text-content {
+    max-width: 100%;
+    text-align: center !important; /* Center text when stacked */
+    /* Disable all animations when stacked */
+    animation: none !important; 
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 25px;
+  }
+
+  .nav-left, .nav-right {
+    margin: 10px 0;
+  }
+
+  .text-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .text-content h3 {
+    font-size: 1rem;
+  }
+}

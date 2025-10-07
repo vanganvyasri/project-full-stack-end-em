@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer - View Orders</title>
+    <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="/orders.css"> 
+</head>
+<body>
+    <%- include('partials/general_nav.ejs', { session: session }) %>
+
+    <section class="main-content">
+        <div class="container" style="padding-top: 20px;">
+            <h1>Orders for Your Products</h1>
+            <p>Here you can see all the customer orders that contain products you have listed.</p>
+
+            <% if (orders && orders.length > 0) { %>
+                <% orders.forEach(order => { %>
+                    <div class="order-card">
+                        <div class="order-header">
+                            <h3>Order ID: <%= order.orderId %></h3>
+                            <span class="order-date">Date: <%= new Date(order.date).toLocaleDateString() %></span>
+                        </div>
+                        
+                        <p class="order-status">Status: <strong><%= order.status %></strong></p>
+                        <p>Total Revenue (Your Items): **₹<%= order.total.toFixed(2) %>**</p>
+                        <p>Delivery Address: <%= order.address %></p>
+
+                        <h4>Items from Your Listing:</h4>
+                        <table class="order-items-table">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Qty</th>
+                                    <th>Price/Unit</th>
+                                    <th>Line Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% order.items.forEach(item => { %>
+                                    <tr>
+                                        <td><%= item.name %></td>
+                                        <td><%= item.quantity %></td>
+                                        <td>₹<%= item.price.toFixed(2) %></td>
+                                        <td>₹<%= item.lineTotal.toFixed(2) %></td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% }) %>
+
+            <% } else { %>
+                <div class="no-orders">
+                    <p>You currently have no new customer orders.</p>
+                    <a href="/manage_listings" class="button-link">List Your Products Now</a>
+                </div>
+            <% } %>
+
+        </div>
+    </section>
+
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>
