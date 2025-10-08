@@ -28,15 +28,15 @@
                 <% }); %>
             </div>
 
-            <form id="addProductForm" class="add-product-form" method="POST" action="/add_product">
+            <form id="addProductForm" class="add-product-form" method="POST" action="/add_product" enctype="multipart/form-data">
                 <h3>Add New Product to: <span id="selectedCategoryName" style="color:#2d6a4f;"></span></h3>
                 <input type="hidden" name="category" id="categoryInput" required>
                 
                 <label for="productName">Product Name:</label>
                 <input type="text" name="name" id="productName" required>
                 
-                <label for="imageUrl">Image URL/Path (e.g., /onion.jpg):</label>
-                <input type="text" name="imageUrl" id="imageUrl" placeholder="e.g., /onion.jpg" required>
+                <label for="product_image">Product Image (Upload File):</label>
+                <input type="file" name="product_image" id="product_image" accept="image/*" required>
 
                 <label for="price">Price (₹):</label>
                 <input type="number" name="price" id="price" step="0.01" required>

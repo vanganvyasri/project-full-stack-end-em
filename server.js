@@ -1,5 +1,6 @@
 // server.js
 const express = require('express');
+const multer = require('multer'); // Multer is now properly required
 const bodyParser = require('body-parser');
 const session = require('express-session');
 const bcrypt = require('bcryptjs');
@@ -10,6 +11,26 @@ const { v4: uuidv4 } = require('uuid');
 
 const app = express();
 const PORT = 3000;
+
+// --- MULTER STORAGE CONFIGURATION ---
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        // Ensure the directory exists
+        const uploadDir = path.join(__dirname, 'public/uploads');
+        if (!fs.existsSync(uploadDir)) {
+            fs.mkdirSync(uploadDir, { recursive: true });
+        }
+        cb(null, uploadDir); 
+    },
+    filename: (req, file, cb) => {
+        // Creates a unique filename (e.g., product-16788888-1234.jpg)
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+        const extension = path.extname(file.originalname);
+        cb(null, file.fieldname + '-' + uniqueSuffix + extension);
+    }
+});
+const upload = multer({ storage: storage });
+
 
 // --- CONFIGURATION ---
 app.set('view engine', 'ejs');
@@ -71,6 +92,11 @@ const transporter = nodemailer.createTransport({
 function isAuthenticated(req, res, next) {
     if (req.session.userId) return next();
     res.redirect('/login?error=Please log in to view this page.');
+}
+
+function authenticateFarmer(req, res, next) {
+    if (req.session.role === 'farmer') return next();
+    res.redirect('/login?error=Access denied. Farmer account required.');
 }
 
 function getUsers() { return getDB().users; }
@@ -164,9 +190,7 @@ const categories = [
     { name: 'Masala, Oil & More', image: 'masala_oil.png' }
 ];
 
-app.get('/manage_listings', isAuthenticated, (req, res) => {
-    if (req.session.role !== 'farmer') return res.redirect('/login?error=Access denied.');
-    
+app.get('/manage_listings', isAuthenticated, authenticateFarmer, (req, res) => {
     const db = getDB();
     const farmerProducts = db.products.filter(p => p.farmerId === req.session.userId); 
 
@@ -178,15 +202,26 @@ app.get('/manage_listings', isAuthenticated, (req, res) => {
     });
 });
 
-app.post('/add_product', isAuthenticated, (req, res) => {
-    if (req.session.role !== 'farmer') return res.redirect('/login?error=Access denied.');
-
-    const { name, category, price, stock, imageUrl } = req.body;
-    const db = getDB();
-
-    if (!name || !price || !stock || !imageUrl) {
-        return res.redirect('/manage_listings?error=Missing product details.');
+// **********************************************
+// * MODIFIED /add_product ROUTE WITH MULTER *
+// **********************************************
+app.post('/add_product', isAuthenticated, authenticateFarmer, upload.single('product_image'), (req, res) => {
+    const { name, category, price, stock } = req.body; // imageUrl is no longer needed from req.body
+    
+    // 1. Handle Image Path
+    let imageUrl = '/images/default.png'; // Fallback default image
+    if (req.file) {
+        // Construct the public URL path
+        imageUrl = '/uploads/' + req.file.filename; 
     }
+    
+    // 2. Input Validation
+    if (!name || !price || !stock) {
+        // If image is required, check if req.file is null and redirect with an error
+        return res.redirect('/manage_listings?error=Missing product details (Name, Price, or Stock).');
+    }
+
+    const db = getDB();
 
     const newProduct = {
         id: uuidv4(),
@@ -195,7 +230,7 @@ app.post('/add_product', isAuthenticated, (req, res) => {
         category,
         price: parseFloat(price),
         stock: parseInt(stock),
-        imageUrl,
+        imageUrl, // Use the path determined by Multer
         discount: 0
     };
 
@@ -289,8 +324,7 @@ app.post('/checkout', isAuthenticated, async (req, res) => {
 
 
 // --- DASHBOARD AND BASIC NAV ROUTES ---
-app.get('/farmer_dashboard', isAuthenticated, (req, res) => {
-    if (req.session.role !== 'farmer') return res.redirect('/login?error=Access denied.');
+app.get('/farmer_dashboard', isAuthenticated, authenticateFarmer, (req, res) => {
     res.render('farmer_dashboard', { userRole: req.session.role, session: req.session });
 });
 
